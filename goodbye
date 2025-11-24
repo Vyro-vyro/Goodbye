@@ -1,0 +1,272 @@
+<html lang="hi">
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+   <title>Goodbye — Ekdam Mast</title>
+   <style>
+      :root{
+        --bg1: #0f172a;
+        --bg2: #1e293b;
+	--accent: #ff6b6b;
+	--accent2: #7c3aed;
+	--glass: rgba(255,255,255,0.06);
+
+	--card: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh' display:grid; plac-items:center;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+       	      radial-gradient(1000px 500px at 90% 90%, rgba(255,107,107,0.08), transparent),
+	      linear-gradient(180deg,var(--bg1),var(--bg2));
+color:#fff; overflow:hidden;
+}
+.card{
+  width:min(920px,94%); padding:36px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6); backdrop-filter: blur(6px); position:relative; overflow:visible;
+  display:grid; grid-template-columns: 1fr 320px; gap:28px; align-items:center;
+
+}
+.left{
+
+   padding:10px 18px;
+
+}
+h1{
+ font-size: clamp(38px, 6vw, 72px);
+ margin:0 0 6px 0; letter-spacing: -1px; line-height:0.95; display:flex; gap:12px; align-items:center;
+
+}
+
+.title-word{display:inline-block; transform-origin:center;}
+.subtitle{color:rgba(255,255,255,0.75); margin:8px 0 18px 0; font-size:18px}
+
+
+.message{
+   font-size:16px; color:rgba(255,255,255,0.9); max-width:720px;
+}
+}
+
+.controls{margin-top:20px; display:flex; gap:12px; align-items:center}
+.btn{
+   padding:10px 16px; border-radius:12px; background:linear-gradient(90deg,var(--accent),var(--accent2)); border:none; color:#111; font-weight:700; cursor:pointer; box-shadow: 0 6px 18px rgba(124,58,237,0.18);
+}
+}
+ .btn.secondary{background:transparent; border:1px solid rgba(255,255,255,0.08); color:#fff}
+
+
+.right{display:flex; flex-direction:column; align-items:center; gap:12px}
+.badge{padding:12px 18px; border-radius:12px; background:var(--card); color:rgba(255,255,255,0.95); font-weight:600}
+
+
+/* animated farewell strip */
+.farewell-strip{width:100%; height:120px; border-radius:12px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden}
+.farewell-strip p{font-weight:700; font-size:22px; letter-spacing:1px}
+
+
+/* confetti canvas covers whole viewport */
+#confetti{position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:5}
+
+
+/* floating balloons */
+.balloons{position:absolute; right:28px; top:8px; display:flex; flex-direction:column; gap:8px; z-index:4}
+.balloon{width:54px; height:75px; border-radius:50% 50% 45% 45%; background:linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03)); display:flex; align-items:center; justify-content:center; font-weight:800; box-shadow: 0 8px 20px rgba(2,6,23,0.5); transform-origin:center;}
+
+footer{grid-column:1/-1; margin-top:18px; color:rgba(255,255,255,0.6); font-size:13px; display:flex; justify-content:space-between}
+
+
+/* small screens */
+@media (max-width:880px){
+  .card{grid-template-columns:1fr; padding:20px}
+  .balloons{display:none}
+  .right{order:-1; flex-direction:row; justify-content:space-between}
+}
+
+
+   </style>
+ </head>
+ <body>
+
+   <canvas id="confetti"></canvas>
+
+
+
+
+  
+<div class="card" role="main">
+
+     <div class="left">
+        
+<h1>
+          
+<span class="title-word" id="g1">G</span>
+
+	  <span class="title-word" id="g2">o</span>
+
+	  <span class="title-word" id="g3">o</span>
+
+	  <span class="title-word" id="g4">d</span>
+
+	  <span class="title-word" id="g5">b</span>
+
+ 	  <span class="title-word" id="g6">y</span>
+
+	  <span class="title-word" id="g7">e</span>
+	  <span style="font-size:28px; opacity:0.9; margin-left:6px">??</span>
+	</h1>
+	<div class="subtitle">Chalo phir! milte hain agli baar. Safe travels & big hugs!</div>
+
+
+	<div class="controls">
+
+	   <button class="btn" id="replay">Click Here</button>
+	</div>
+
+
+     </div>
+
+     <div class="right">
+
+	<div class="badge">Good Vibes Only ?</div>
+
+
+	<div class="farewell-strip">
+
+	  <p id="strip-text">Take care - keep shining!</p>
+	
+</div>	
+
+	<div style="height:8px"></div>
+
+	 <small style="opacity:0.8">Made with ? Kidnapper</small>
+	
+</div>
+
+	<div class="balloons">
+
+	   <div class="balloon" style="background:linear-gradient(180deg,#ffb4a2,#ff6b6b); transform:rotate(-6deg)">S</div>
+
+	   <div class="balloon" style="background:linear-gradient(180deg,#c084fc,#7c3aed); transform:rotate(6deg)">E</div>
+
+	   <div class="balloon" style="background:linear-gradient(180deg,#7dd3fc,#38bdf8); transform:rotate(-4deg)">J</div>
+
+	</div>
+
+	
+	<footer>
+
+	   <span>-- Goodbye Page</span>
+
+	   <span id="time"></span>
+
+	</footer>
+
+   </div>
+
+  <script>
+
+	// small utility
+
+	const $ = sel => document.querySelector(sel);
+
+
+	// animate title letters
+
+	const letters = document.querySelectorAll('.title-word');
+
+	function animateTitle(){
+letters.forEach((el,i)=>{
+	 letters.forEach((el,i)=>{
+	     el.style.transition = 'transform 700ms cubic-bezier(.2,.9,.3,1), opacity 500ms';
+
+	     el.style.transform = 'translateY(-8px) rotate(' + (Math.random()*30-15) + 'deg) scale(1.08)';
+
+	     el.style.opacity = '1';
+	     setTimeout(()=>{ el.style.transform = 'translateY(0) rotate(0) scale(1)'; }, 700 + i*80);
+
+	  });
+	}
+
+	// update time
+	 function showTime(){
+	   const t = new Date();
+
+	   const opts = {weekday:'short', day:'numeric', month:'short'};
+	   $('#time').textContent = t.toLocaleDateString(undefined,opts) + ' • ' + t.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+	}
+	showTime(); setInterval(showTime,60000);
+
+	// basic confetti
+	const confettiCanvas = $('#confetti');
+	const ctx = confettiCanvas.getContext('2d');
+	function resize(){ confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight; }
+	addEventListener('resize', resize); resize();
+
+	function random(min,max){return Math.random()*(max-min)+min}
+
+	
+	class Confetto{constructor(){this.x=random(0,innerWidth); this.y=random(-20,-100); this.w=random(8,14); this.h=this.w*1.4; this.color = ['#ff6b6b','#7c3aed','#38bdf8','#ffd166'][Math.floor(random(0,4))]; this.rot=random(0,Math.PI*2); this.vx=random(-1.5,1.5); this.vy=random(2,6); this.spin=random(-0.12,0.12);}update(){this.x+=this.vx; this.y+=this.vy; this.rot+=this.spin; this.vy*=1.002
+     draw(){ctx.save(); ctx.translate(this.x,this.y); ctx.rotate(this.rot); ctx.fillStyle = this.color; ctx.fillRect(-this.w/2,-this.h/2,this.w,this.h); ctx.restore();}}
+
+
+	let confettiPieces = [];
+	function spawnConfetti(count=120){
+	  confettiPieces = [];
+	  for(let i=0;i<count;i++) confettiPieces.push(new Confetto());
+	  playConfetti();
+	}
+
+
+
+
+	let running = false;
+
+	function playConfetti(){ running = true; let last = performance.now(); function loop(now){ ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+	   for(let i=0;i<confettiPieces.length;i++){ const p = confettiPieces[i]; p.update(); p.draw(); }
+
+	   confettiPieces = confettiPieces.filter(p => p.y < innerHeight + 50);
+	
+  if(confettiPieces.length===0){ running=false; return; }
+
+	  requestAnimationFrame(loop);
+	
+}
+	requestAnimationFrame(loop);
+      
+}
+
+
+	// replay button
+
+	$('#replay').addEventListener('click', ()=>{ animateTitle(); stripPulse(); spawnConfetti(140); });
+
+// download as png (screenshot of card)
+$('#download').addEventListener('click', async ()=>{
+const card = document.querySelector('.card');
+try{
+const rect = card.getBoundingClientRect();
+const clone = card.cloneNode(true);
+const wrapper = document.createElement('div'); wrapper.style.background = getComputedStyle(document.body).background; wrapper.style.padding='40px'; wrapper.appendChild(clone);
+
+// use SVG foreignObject trick
+const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${rect.width+80}' height='${rect.height+80}'><foreignObject width='100%' height='100%'>${new XMLSerializer().serializeToString(wrapper)}</foreignObject></svg>`;
+const svgBlob = new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+const url = URL.createObjectURL(svgBlob);
+const img = new Image(); img.onload = ()=>{
+const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const cctx = c.getContext('2d'); cctx.fillStyle = '#0b1220'; cctx.fillRect(0,0,c.width,c.height); cctx.drawImage(img,0,0);
+URL.revokeObjectURL(url);
+const png = c.toDataURL('image/png'); const a = document.createElement('a'); a.href = png; a.download = 'goodbye.png'; document.body.appendChild(a); a.click(); a.remove();
+};
+img.src = url;
+}catch(e){ alert('Download failed — try right-click > Save as on the page.'); }
+});
+
+
+// initial micro-animations
+setTimeout(()=>{ animateTitle(); stripPulse(); spawnConfetti(80); }, 700);
+</script>
+</body>
+</html>
